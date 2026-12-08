@@ -1,5 +1,8 @@
-# organism/animal/_defaults.yml
+# content/nature/organism/animal/_defaults.yml
 taxon: animal
+
+naming_cues:
+  noun_concepts: [beast, creature]
 
 tags:
   - fauna
@@ -8,13 +11,17 @@ tags:
 ecology:
   trophic_level: primary_consumer
   diet_tags: [wild_flora]
-  migration_rate: 0.05          # Chance per tick to spread to an adjacent valid biome
+  migration_rate: 0.05
   population:
     reproduction_rate: 0.12
     lifespan_ticks: 15
   vulnerabilities:
     - trigger_tag: habitat_loss
       mortality_mult: 0.75
+
+evolution:
+  clade: metazoa
+  plasticity: 0.20
 
 components:
   civilization_interaction:
@@ -32,6 +39,6 @@ components:
 
 narrative:
   sightings:
-    - "Hunters of {faction.name} crossed fresh {name} tracks along the edge of {region.name}."
+    - "Hunters of {faction.name} crossed fresh {local_name} tracks along the edge of {region.name}."
   extinction_epitaph: >
-    No {name} has been seen in {region.name} for a generation; only elders recall their tracks.
+    No {local_name} has been sighted in {region.name} for a generation; only elders of {faction.name} recall their tracks.
