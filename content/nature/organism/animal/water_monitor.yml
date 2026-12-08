@@ -1,16 +1,77 @@
-# organisms/animals/water_monitor.yml
+# content/nature/organism/animal/water_monitor.yml
 id: water_monitor
-name: Water Monitor
-scientific_name: Varanus salvator
-tags: [reptile, scavenger, semi_aquatic]
+
+taxonomy:
+  scientific_name: Varanus salvator
+  basal_anchor: Varanus salvator
+  reference_name: Asian Water Monitor
+
+naming_cues:
+  noun_concepts: [lizard, thief, watcher, tongue, runner]
+  modifiers: [bank, mottled, forked, bold, carrion]
+  onomatopoeia: [hiss, whip, skrit]
+  sacred_register: [ash_eater, threshold_watcher]
+
+tags:
+  - reptile
+  - scavenger
+  - semi_aquatic
+  - egg_raider
+
+biogeography:
+  origin_scope: continental
+  endemism: regional
+  basin_bound: false
+
 ecology:
-  biomes: [mangrove_swamp, blackwater_river, freshwater_marsh]
+  biomes: [mangrove_swamp, blackwater_river, freshwater_marsh, river_estuary]
   climate:
     temp_min_c: 18
   trophic_level: mesopredator
   diet_tags: [carrion, freshwater_fish, eggs, small_mammal]
+  migration_rate: 0.12
   population:
     base_density: high
+
+evolution:
+  clade: varanidae
+  plasticity: 0.40               # Rapidly adapts to islands and urban waste
+  min_isolation_ticks: 70
+  divergence_paths:
+    - id: hearth_monitor
+      requires_any_tag: [urbanization, high_waste_density]
+      min_ticks: 60
+      morph_traits: [reduced_flight_distance, omnivorous_molariform_teeth, burrow_sharing]
+      add_tags: [commensal_with_civ, urban_scavenger]
+      naming_cues_patch:
+        add_modifiers: [alley, midden, hearth, tame]
+        add_noun_concepts: [dog, guest, beggar]
+      components_patch:
+        civilization_interaction:
+          domesticable: semi
+          encounter_weight: 0.85
+
+    - id: reef_varanid
+      requires_any_tag: [island_isolation, coastal_lagoon]
+      min_ticks: 100
+      morph_traits: [keel_paddle_tail, nasal_salt_glands, enlarged_lung_capacity]
+      add_tags: [euryhaline, reef_diver, ocean_dispersal]
+      naming_cues_patch:
+        add_modifiers: [coral, tide, fin_tail]
+        add_noun_concepts: [diver, drake]
+      ecology_patch:
+        biomes: [coastal_lagoon, open_coast, mangrove_swamp]
+        diet_tags: [crustacean, reef_fish, sea_turtle_eggs]
+
 components:
   civilization_interaction:
     encounter_weight: 0.60
+    resources:
+      - item: monitor_hide
+        yield: moderate
+      - item: game_meat
+        yield: low
+
+narrative:
+  sightings:
+    - "A bold {local_name} raided the drying racks of {faction.name}, vanishing into the reeds of {region.name} with a strung fish."
