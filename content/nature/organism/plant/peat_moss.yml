@@ -1,0 +1,108 @@
+# content/nature/organism/plant/peat_moss.yml
+id: peat_moss
+
+taxonomy:
+  scientific_name: Sphagnum spp.
+  basal_anchor: Sphagnum spp.
+  reference_name: Peat Moss
+
+naming_cues:
+  noun_concepts: [moss, blanket, sponge, skin, shroud]
+  modifiers: [sour, bog, dark, wet, red, soft, ageless]
+  onomatopoeia: [shup, muf, squelch]
+  sacred_register: [body_keeper, black_shroud, time_eater]
+
+tags:
+  - bryophyte
+  - acidifier
+  - carbon_sink
+  - preservative_chemistry
+  - ecosystem_engineer
+  - spore_dispersal
+
+biogeography:
+  origin_scope: continental
+  endemism: regional
+  basin_bound: false
+
+ecology:
+  biomes: [peat_swamp, freshwater_marsh, flooded_forest, boreal_bog]
+  climate:
+    temp_min_c: -15
+    temp_max_c: 36
+    rainfall_min: high
+  dispersal_rate: 0.10
+  population:
+    base_density: abundant
+    reproduction_rate: 0.16
+    lifespan_ticks: 200
+  vulnerabilities:
+    - trigger_tag: swamp_drainage
+      mortality_mult: 0.30
+    - trigger_tag: peat_mining
+      mortality_mult: 0.45
+    - trigger_tag: drought_cycle
+      mortality_mult: 0.50
+    - trigger_tag: peat_wildfire
+      mortality_mult: 0.25
+
+evolution:
+  clade: sphagnales
+  plasticity: 0.25
+  min_isolation_ticks: 120
+  divergence_paths:
+    - id: carnivorous_quaking_mat
+      requires_any_tag: [nutrient_depletion, blackwater_river]
+      min_ticks: 130
+      morph_traits: [digestive_mucilage_glands, crimson_lure_tips, buoyant_gas_pockets]
+      add_tags: [carnivorous_flora, floating_mat]
+      naming_cues_patch:
+        add_modifiers: [hungry, crimson, sticky]
+        add_noun_concepts: [snare, maw]
+      ecology_patch:
+        trophic_level: mixotroph
+
+    - id: pyro_crust_sphagnum
+      requires_any_tag: [peat_wildfire, swamp_drainage]
+      min_ticks: 95
+      morph_traits: [silicate_ash_sheath, heat_activated_spores, water_locking_hyaline_cells]
+      add_tags: [fire_adapted, pioneer_species]
+      naming_cues_patch:
+        add_modifiers: [ash, ember, crusted]
+        add_noun_concepts: [cinder_moss, scar]
+      ecology_patch:
+        vulnerabilities:
+          - trigger_tag: peat_wildfire
+            mortality_mult: 0.90
+
+components:
+  ecosystem_engineering:
+    provides_tags: [peat_swamp, blackwater_acidification, bog_preservation]
+    supports_fauna_tags: [wetland_specialist, amphibious_crawler]
+    artifact_preservation_mult: 2.5   # Preserves dead-civ relics & bog bodies across epochs
+
+  civilization_interaction:
+    cultivatable: false
+    resources:
+      - item: peat_fuel
+        yield: high
+      - item: antiseptic_dressing
+        yield: moderate
+      - item: bog_iron_substrate
+        yield: low
+    encounter_weight: 0.55
+
+  mythology:
+    archetypes: [body_keeper, sunken_archive, weeping_earth]
+    taboo_chance: 0.30
+    totem_bonuses:
+      medicine: +10
+      ancestor_memory: +15
+
+narrative:
+  sightings:
+    - "Turf-cutters of {faction.name} lifted a soaking sheet of {local_name} in {region.name} and uncovered a bronze blade untouched by rust."
+    - "Dense carpets of {local_name} dyed the slow streams of {continent.name} the color of dark tea."
+  extinction_epitaph: >
+    Drained dry for farmland, the dead beds of {local_name} in {region.name} smoldered underground
+    for three winters, erasing the sunken archives of {continent.name}.
