@@ -1,8 +1,17 @@
-# organisms/animals/saltwater_crocodile.yml
+# content/nature/organism/animal/saltwater_crocodile.yml
 id: saltwater_crocodile
-name: Saltwater Crocodile
-aliases: ["Estuarine Crocodile", "Saltie"]
-scientific_name: Crocodylus porosus
+
+taxonomy:
+  scientific_name: Crocodylus porosus
+  basal_anchor: Crocodylus porosus
+  reference_name: Saltwater Crocodile
+
+naming_cues:
+  noun_concepts: [tyrant, dragon, log, devourer, king]
+  modifiers: [salt, tide, armored, giant, brackish]
+  onomatopoeia: [grum, baur, krak]
+  sacred_register: [tidal_tyrant, devourer_of_kings, sea_ancestor]
+
 tags:
   - crocodilian
   - ambush_predator
@@ -13,6 +22,11 @@ tags:
   - mound_nester
   - sacred_candidate
 
+biogeography:
+  origin_scope: coastal_arc
+  endemism: cosmopolitan        # Can drift across straits to colonize neighboring continents
+  basin_bound: false
+
 ecology:
   biomes: [mangrove_swamp, river_estuary, coastal_lagoon, tidal_marsh, open_coast]
   climate:
@@ -20,9 +34,10 @@ ecology:
     rainfall_min: moderate
   trophic_level: apex_predator
   diet_tags: [estuarine_fish, sea_turtle, waterbird, large_mammal, livestock]
+  migration_rate: 0.15
   population:
-    base_density: moderate      # Resilient generalist; dominates brackish waters
-    reproduction_rate: 0.12     # Large clutches; high juvenile mortality offset by longevity
+    base_density: moderate
+    reproduction_rate: 0.12
     lifespan_ticks: 70
   vulnerabilities:
     - trigger_tag: mangrove_clearing
@@ -32,10 +47,39 @@ ecology:
     - trigger_tag: coastal_fortification
       mortality_mult: 0.80
 
+evolution:
+  clade: crocodylidae
+  plasticity: 0.25
+  min_isolation_ticks: 120
+  divergence_paths:
+    - id: pelagic_drifter
+      requires_any_tag: [sea_level_rise, archipelago_fragmentation]
+      min_ticks: 140
+      morph_traits: [hypertrophied_salt_glands, crescent_tail_fluke, smooth_osteoderms]
+      add_tags: [pelagic_hunter, open_ocean_resident]
+      naming_cues_patch:
+        add_modifiers: [blue_water, current, wave]
+        add_noun_concepts: [sailor, leviathan]
+      ecology_patch:
+        biomes: [open_coast, coastal_lagoon, open_ocean]
+        migration_rate: 0.35
+
+    - id: island_dwarf_croc
+      requires_any_tag: [island_isolation, mangrove_clearing]
+      min_ticks: 90
+      morph_traits: [compact_terrestrial_stance, high_crowned_teeth, cave_nesting]
+      add_tags: [island_endemic, terrestrial_ambusher]
+      remove_tags: [ocean_dispersal, man_eater]
+      naming_cues_patch:
+        add_modifiers: [stone, bush, small]
+        add_noun_concepts: [hound, lizard]
+      components_patch:
+        civilization_interaction:
+          danger_level: moderate
+
 components:
   civilization_interaction:
-    domesticable: false
-    danger_level: extreme       # Actively stalks river crossings and coastal camps
+    danger_level: extreme
     resources:
       - item: armored_hide
         yield: high
@@ -43,24 +87,19 @@ components:
         yield: moderate
       - item: trophy_skull
         yield: moderate
-    encounter_weight: 0.45      # Bold around settlements; drives folklore and culling campaigns
+    encounter_weight: 0.45
 
   mythology:
     archetypes: [tidal_tyrant, war_totem, devourer_of_kings, sea_ancestor]
-    taboo_chance: 0.25          # Revered through appeasement, though often hunted as a rite of passage
+    taboo_chance: 0.25
     totem_bonuses:
       coastal_warfare: +10
       intimidation: +10
 
 narrative:
-  epithets:
-    - "the Tide-King"
-    - "Breaker of Canoes"
-    - "the Armored Current"
-    - "Lord of the Brackish Mouth"
   sightings:
-    - "A colossal {name} rode the incoming tide past the {faction.name} piers, dragging a bull from the shallows."
-    - "Fishermen of {region.name} spotted a {name} drifting far beyond the reef, bound for an unmarked island."
+    - "A colossal {local_name} rode the incoming tide past the {faction.name} piers, dragging a bull from the shallows."
+    - "Fishermen of {region.name} spotted a {local_name} drifting past the reefs of {continent.name}, bound for an unmarked shore."
   extinction_epitaph: >
-    The last {name} was harpooned in the cleared estuaries of {region.name},
+    The last {local_name} was harpooned in the cleared estuaries of {region.name},
     leaving only scaled war-shields and warning songs among the {faction.name}.
