@@ -1,0 +1,16 @@
+# organisms/animals/water_monitor.yml
+id: water_monitor
+name: Water Monitor
+scientific_name: Varanus salvator
+tags: [reptile, scavenger, semi_aquatic]
+ecology:
+  biomes: [mangrove_swamp, blackwater_river, freshwater_marsh]
+  climate:
+    temp_min_c: 18
+  trophic_level: mesopredator
+  diet_tags: [carrion, freshwater_fish, eggs, small_mammal]
+  population:
+    base_density: high
+components:
+  civilization_interaction:
+    encounter_weight: 0.60
