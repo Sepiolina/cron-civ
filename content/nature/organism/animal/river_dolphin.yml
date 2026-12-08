@@ -1,0 +1,115 @@
+# content/nature/organism/animal/river_dolphin.yml
+id: river_dolphin
+
+taxonomy:
+  scientific_name: Inia geoffrensis
+  basal_anchor: Inia geoffrensis
+  reference_name: River Dolphin
+
+naming_cues:
+  noun_concepts: [swimmer, voice, spirit, fish, shepherd]
+  modifiers: [blind, pink, silt, river, long_snout, clicking]
+  onomatopoeia: [tik, klik, tsu, pir]
+  sacred_register: [drowned_prophet, river_bride, blind_guide]
+
+tags:
+  - cetacean
+  - echolocator
+  - freshwater_obligate
+  - high_intelligence
+  - social_pod
+  - benthic_forager
+  - sacred_candidate
+
+biogeography:
+  origin_scope: single_continent_basin
+  endemism: strict
+  basin_bound: true
+
+ecology:
+  biomes: [blackwater_river, alluvial_river, flooded_forest, river_estuary]
+  climate:
+    temp_min_c: 15
+    rainfall_min: moderate
+  trophic_level: apex_predator
+  diet_tags: [freshwater_fish, crustacean, river_eel, catfish]
+  migration_rate: 0.10
+  population:
+    base_density: sparse
+    reproduction_rate: 0.06
+    lifespan_ticks: 45
+  vulnerabilities:
+    - trigger_tag: river_damming
+      mortality_mult: 0.45
+    - trigger_tag: river_pollution
+      mortality_mult: 0.55
+    - trigger_tag: gillnet_fishing
+      mortality_mult: 0.50
+
+evolution:
+  clade: odontoceti_fluviatilis
+  plasticity: 0.35
+  min_isolation_ticks: 80
+  divergence_paths:
+    - id: root_threader
+      requires_any_tag: [flooded_forest, peat_swamp]
+      min_ticks: 120
+      morph_traits: [unfused_cervical_vertebrae, prehensile_pectoral_fins, sensory_rostrum_whiskers]
+      add_tags: [arboreal_flood_navigator, amphibious_crawler]
+      naming_cues_patch:
+        add_modifiers: [root, tangled, whiskered]
+        add_noun_concepts: [crawler, weaver]
+      ecology_patch:
+        biomes: [peat_swamp, flooded_forest, freshwater_marsh]
+        migration_rate: 0.15
+
+    - id: weir_herder
+      requires_all_tags: [river_damming, weir_overfishing]
+      min_ticks: 60
+      morph_traits: [high_frequency_sonar_burst, dwarf_stature, hyper_social_vocalizations]
+      add_tags: [commensal_with_civ, acoustic_tool_user]
+      naming_cues_patch:
+        add_modifiers: [net, calling, friendly, small]
+        add_noun_concepts: [helper, bell, singer]
+      components_patch:
+        civilization_interaction:
+          domesticable: semi
+          encounter_weight: 0.70
+
+    - id: silt_leviathan
+      requires_any_tag: [continental_subsidence, sea_level_rise]
+      min_ticks: 150
+      morph_traits: [re_expanded_flukes, salt_gland_reversion, armored_melon]
+      add_tags: [euryhaline, ocean_dispersal, pelagic_hunter]
+      remove_tags: [freshwater_obligate]
+      naming_cues_patch:
+        add_modifiers: [returning, deep_sea, horned]
+        add_noun_concepts: [leviathan, whale]
+      ecology_patch:
+        biomes: [river_estuary, coastal_lagoon, open_ocean]
+        trophic_level: mega_predator
+
+components:
+  civilization_interaction:
+    danger_level: none
+    resources:
+      - item: river_blubber_oil
+        yield: low
+      - item: resonant_earbone
+        yield: rare
+    encounter_weight: 0.35
+
+  mythology:
+    archetypes: [drowned_prophet, river_bride, blind_guide, voice_of_the_basin]
+    taboo_chance: 0.65
+    totem_bonuses:
+      fishing_yield: +10
+      flood_prediction: +15
+
+narrative:
+  sightings:
+    - "Clicking echoes preceded a pod of {local_name} through the muddy bends of {continent.name}, herding fish straight into {faction.name} cast-nets."
+    - "During the high monsoon, {local_name} slipped far into the flooded timber of {region.name}, surfacing between temple pilings."
+  extinction_epitaph: >
+    The rivers of {continent.name} fell silent of clicks; only carved bone whistles
+    among the {faction.name} still mimic the lost {local_name}.
