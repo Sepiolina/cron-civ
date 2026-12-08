@@ -1,0 +1,68 @@
+# organisms/animals/eel.yml
+id: eel
+name: Freshwater Eel
+aliases: ["River Eel", "Glass Eel", "Silver Eel"]
+scientific_name: Anguilla spp.
+
+# Inherits fauna & motile from organisms/animals/_defaults.yml
+tags:
+  - fish
+  - catadromous
+  - euryhaline
+  - nocturnal
+  - overland_crawler
+  - migratory
+  - staple_catch
+
+ecology:
+  biomes: [blackwater_river, river_estuary, freshwater_marsh, peat_swamp, open_ocean]
+  climate:
+    temp_min_c: 8
+    rainfall_min: low
+  trophic_level: mesopredator
+  diet_tags: [crustacean, aquatic_insect, freshwater_fish, carrion]
+  migration_rate: 0.25          # Wide oceanic dispersal overrides default 0.05
+  population:
+    base_density: high
+    reproduction_rate: 0.18     # Boom-and-bust glass eel runs tied to ocean currents
+    lifespan_ticks: 25
+  vulnerabilities:
+    - trigger_tag: river_damming
+      mortality_mult: 0.40      # Blocks spawning runs back to the deep sea
+    - trigger_tag: weir_overfishing
+      mortality_mult: 0.65
+    - trigger_tag: river_pollution
+      mortality_mult: 0.60
+
+components:
+  civilization_interaction:
+    domesticable: false
+    danger_level: none
+    resources:
+      - item: smoked_eel
+        yield: high             # Preserves well; fuels early winter surpluses
+      - item: eel_skin
+        yield: moderate
+      - item: lamp_oil
+        yield: low
+    encounter_weight: 0.55
+
+  mythology:
+    archetypes: [abyssal_messenger, river_trickster, hidden_current, reborn_wanderer]
+    taboo_chance: 0.10
+    totem_bonuses:
+      trapping: +10
+      navigation: +5
+
+narrative:
+  epithets:
+    - "the Silver Thread"
+    - "Child of the Deep Trench"
+    - "Slipper of Weirs"
+    - "the Wet-Grass Wanderer"
+  sightings:
+    - "After the autumn rains, {faction.name} farmers found {name} wriggling across soaked meadows toward the sea."
+    - "Clouds of transparent glass {name} surged up the estuaries of {region.name}, filling woven traps overnight."
+  extinction_epitaph: >
+    Once the stone dams rose across {region.name}, the silver runs ceased;
+    {faction.name} fishers still mend empty baskets out of habit.
