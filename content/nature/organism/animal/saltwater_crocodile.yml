@@ -1,0 +1,66 @@
+# organisms/animals/saltwater_crocodile.yml
+id: saltwater_crocodile
+name: Saltwater Crocodile
+aliases: ["Estuarine Crocodile", "Saltie"]
+scientific_name: Crocodylus porosus
+tags:
+  - crocodilian
+  - ambush_predator
+  - euryhaline
+  - ocean_dispersal
+  - territorial
+  - man_eater
+  - mound_nester
+  - sacred_candidate
+
+ecology:
+  biomes: [mangrove_swamp, river_estuary, coastal_lagoon, tidal_marsh, open_coast]
+  climate:
+    temp_min_c: 20
+    rainfall_min: moderate
+  trophic_level: apex_predator
+  diet_tags: [estuarine_fish, sea_turtle, waterbird, large_mammal, livestock]
+  population:
+    base_density: moderate      # Resilient generalist; dominates brackish waters
+    reproduction_rate: 0.12     # Large clutches; high juvenile mortality offset by longevity
+    lifespan_ticks: 70
+  vulnerabilities:
+    - trigger_tag: mangrove_clearing
+      mortality_mult: 0.70
+    - trigger_tag: commercial_hide_hunting
+      mortality_mult: 0.50
+    - trigger_tag: coastal_fortification
+      mortality_mult: 0.80
+
+components:
+  civilization_interaction:
+    domesticable: false
+    danger_level: extreme       # Actively stalks river crossings and coastal camps
+    resources:
+      - item: armored_hide
+        yield: high
+      - item: reptile_meat
+        yield: moderate
+      - item: trophy_skull
+        yield: moderate
+    encounter_weight: 0.45      # Bold around settlements; drives folklore and culling campaigns
+
+  mythology:
+    archetypes: [tidal_tyrant, war_totem, devourer_of_kings, sea_ancestor]
+    taboo_chance: 0.25          # Revered through appeasement, though often hunted as a rite of passage
+    totem_bonuses:
+      coastal_warfare: +10
+      intimidation: +10
+
+narrative:
+  epithets:
+    - "the Tide-King"
+    - "Breaker of Canoes"
+    - "the Armored Current"
+    - "Lord of the Brackish Mouth"
+  sightings:
+    - "A colossal {name} rode the incoming tide past the {faction.name} piers, dragging a bull from the shallows."
+    - "Fishermen of {region.name} spotted a {name} drifting far beyond the reef, bound for an unmarked island."
+  extinction_epitaph: >
+    The last {name} was harpooned in the cleared estuaries of {region.name},
+    leaving only scaled war-shields and warning songs among the {faction.name}.
