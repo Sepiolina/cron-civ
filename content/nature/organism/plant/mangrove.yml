@@ -1,0 +1,110 @@
+# content/nature/organism/plant/mangrove.yml
+id: mangrove
+
+taxonomy:
+  scientific_name: Rhizophora spp.
+  basal_anchor: Rhizophora spp.
+  reference_name: Mangrove
+
+naming_cues:
+  noun_concepts: [tree, tangle, wall, cage, stilt]
+  modifiers: [salt, tide, knee, walking, red_bark, brackish]
+  onomatopoeia: [krak, shush, plip]
+  sacred_register: [shore_weaver, salt_mother, tidal_shield]
+
+tags:
+  - halophyte
+  - woody_tree
+  - viviparous_propagule
+  - ocean_dispersal
+  - ecosystem_engineer
+  - nursery_habitat
+
+biogeography:
+  origin_scope: coastal_arc
+  endemism: cosmopolitan        # Floating propagules colonize coasts across continents
+  basin_bound: false
+
+ecology:
+  biomes: [mangrove_swamp, river_estuary, coastal_lagoon, tidal_marsh]
+  climate:
+    temp_min_c: 18
+    rainfall_min: moderate
+  dispersal_rate: 0.15
+  population:
+    base_density: abundant
+    reproduction_rate: 0.12
+    lifespan_ticks: 120
+  vulnerabilities:
+    - trigger_tag: mangrove_clearing
+      mortality_mult: 0.35
+    - trigger_tag: coastal_fortification
+      mortality_mult: 0.55
+    - trigger_tag: cold_snap
+      mortality_mult: 0.50
+
+evolution:
+  clade: rhizophoraceae
+  plasticity: 0.30
+  min_isolation_ticks: 110
+  divergence_paths:
+    - id: pelagic_raft_grove
+      requires_any_tag: [sea_level_rise, archipelago_fragmentation]
+      min_ticks: 140
+      morph_traits: [gas_bladdered_root_mats, detachable_prop_trunks, rainwater_catching_canopy]
+      add_tags: [floating_mat, pelagic_habitat]
+      remove_tags: [sessile]
+      naming_cues_patch:
+        add_modifiers: [drifting, unmoored, wave]
+        add_noun_concepts: [raft, island]
+      ecology_patch:
+        biomes: [open_coast, coastal_lagoon, open_ocean]
+        dispersal_rate: 0.35
+
+    - id: salt_pillar_mangrove
+      requires_any_tag: [aridification, hypersaline_lagoon]
+      min_ticks: 100
+      morph_traits: [crystallized_salt_bark, succulent_needle_leaves, deep_tap_props]
+      add_tags: [salt_producer, arid_tolerant]
+      naming_cues_patch:
+        add_modifiers: [white, bitter, crusted, bone]
+        add_noun_concepts: [pillar, thorn]
+      components_patch:
+        civilization_interaction:
+          resources:
+            - item: mineral_salt
+              yield: high
+            - item: rot_resistant_timber
+              yield: low
+
+components:
+  ecosystem_engineering:
+    provides_tags: [mangrove_swamp, estuarine_nursery, storm_buffer]
+    supports_fauna_tags: [euryhaline, crocodilian, fish, semi_aquatic]
+    storm_damage_mult: 0.55     # Cuts coastal storm losses for nearby settlements
+
+  civilization_interaction:
+    cultivatable: semi
+    resources:
+      - item: rot_resistant_timber
+        yield: high
+      - item: tannin_bark
+        yield: high
+      - item: charcoal_wood
+        yield: moderate
+    encounter_weight: 0.70
+
+  mythology:
+    archetypes: [shore_weaver, drowning_labyrinth, tidal_wall]
+    taboo_chance: 0.20
+    totem_bonuses:
+      shipbuilding: +10
+      storm_resilience: +10
+
+narrative:
+  sightings:
+    - "Spear-shaped seedlings of {local_name} washed onto the mudflats of {continent.name}, rooting before the next tide."
+    - "When the cyclone struck {region.name}, the arched roots of {local_name} broke the surge before it reached {faction.name} storehouses."
+  extinction_epitaph: >
+    After {faction.name} felled the last {local_name} along {region.name},
+    the salt tides chewed straight through the exposed banks of {continent.name}.
