@@ -1,10 +1,17 @@
-# organisms/animals/eel.yml
+# content/nature/organism/animal/eel.yml
 id: eel
-name: Freshwater Eel
-aliases: ["River Eel", "Glass Eel", "Silver Eel"]
-scientific_name: Anguilla spp.
 
-# Inherits fauna & motile from organisms/animals/_defaults.yml
+taxonomy:
+  scientific_name: Anguilla spp.
+  basal_anchor: Anguilla spp.
+  reference_name: Freshwater Eel
+
+naming_cues:
+  noun_concepts: [serpent, thread, worm, ribbon, swimmer]
+  modifiers: [silver, glass, slick, night, rain, deep]
+  onomatopoeia: [slip, slish, wir]
+  sacred_register: [abyssal_messenger, hidden_current, reborn_wanderer]
+
 tags:
   - fish
   - catadromous
@@ -14,33 +21,66 @@ tags:
   - migratory
   - staple_catch
 
+biogeography:
+  origin_scope: global
+  endemism: cosmopolitan        # Oceanic larval drift links multiple continents
+  basin_bound: false
+
 ecology:
   biomes: [blackwater_river, river_estuary, freshwater_marsh, peat_swamp, open_ocean]
   climate:
     temp_min_c: 8
-    rainfall_min: low
   trophic_level: mesopredator
   diet_tags: [crustacean, aquatic_insect, freshwater_fish, carrion]
-  migration_rate: 0.25          # Wide oceanic dispersal overrides default 0.05
+  migration_rate: 0.25
   population:
     base_density: high
-    reproduction_rate: 0.18     # Boom-and-bust glass eel runs tied to ocean currents
+    reproduction_rate: 0.18
     lifespan_ticks: 25
   vulnerabilities:
     - trigger_tag: river_damming
-      mortality_mult: 0.40      # Blocks spawning runs back to the deep sea
+      mortality_mult: 0.40
     - trigger_tag: weir_overfishing
       mortality_mult: 0.65
     - trigger_tag: river_pollution
       mortality_mult: 0.60
 
+evolution:
+  clade: anguilliformes
+  plasticity: 0.35
+  min_isolation_ticks: 80
+  divergence_paths:
+    - id: landlocked_titan
+      requires_any_tag: [river_damming, tectonic_uplift]
+      min_ticks: 85
+      morph_traits: [freshwater_spawning_reversion, pale_thick_skin, enlarged_jaw_musculature]
+      add_tags: [freshwater_obligate, reservoir_apex]
+      remove_tags: [catadromous, migratory]
+      naming_cues_patch:
+        add_modifiers: [pale, trapped, basin, giant]
+        add_noun_concepts: [wyrm, elder]
+      ecology_patch:
+        trophic_level: apex_predator
+        population:
+          lifespan_ticks: 60
+
+    - id: dew_crawler
+      requires_any_tag: [monsoon_intensification, flooded_forest]
+      min_ticks: 110
+      morph_traits: [vascularized_mucus_coat, muscular_pectoral_nubs, air_gulping_pharynx]
+      add_tags: [semi_terrestrial, meadow_hunter]
+      naming_cues_patch:
+        add_modifiers: [grass, rain, mud]
+        add_noun_concepts: [walker, adder]
+      ecology_patch:
+        biomes: [peat_swamp, flooded_forest, freshwater_marsh, wet_meadow]
+
 components:
   civilization_interaction:
-    domesticable: false
     danger_level: none
     resources:
       - item: smoked_eel
-        yield: high             # Preserves well; fuels early winter surpluses
+        yield: high
       - item: eel_skin
         yield: moderate
       - item: lamp_oil
@@ -55,14 +95,9 @@ components:
       navigation: +5
 
 narrative:
-  epithets:
-    - "the Silver Thread"
-    - "Child of the Deep Trench"
-    - "Slipper of Weirs"
-    - "the Wet-Grass Wanderer"
   sightings:
-    - "After the autumn rains, {faction.name} farmers found {name} wriggling across soaked meadows toward the sea."
-    - "Clouds of transparent glass {name} surged up the estuaries of {region.name}, filling woven traps overnight."
+    - "After the autumn rains of {continent.name}, {faction.name} farmers found {local_name} wriggling across soaked meadows toward the sea."
+    - "Clouds of glass-pale {local_name} surged up the estuaries of {region.name}, filling woven traps overnight."
   extinction_epitaph: >
-    Once the stone dams rose across {region.name}, the silver runs ceased;
+    Once the stone dams rose across {region.name}, the silver runs of {local_name} ceased;
     {faction.name} fishers still mend empty baskets out of habit.
