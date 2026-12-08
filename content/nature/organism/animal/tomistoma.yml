@@ -1,8 +1,17 @@
-# organisms/animals/tomistoma.yml
+# content/nature/organism/animal/tomistoma.yml
 id: tomistoma
-name: Tomistoma
-aliases: ["False Gharial", "Sunda Gharial"]
-scientific_name: Tomistoma schlegelii
+
+taxonomy:
+  scientific_name: Tomistoma schlegelii
+  basal_anchor: Tomistoma schlegelii
+  reference_name: Tomistoma
+
+naming_cues:
+  noun_concepts: [lizard, dragon, spear, shadow]
+  modifiers: [needle_jaw, blackwater, silent, slender, peat]
+  onomatopoeia: [shuk, his, plok]
+  sacred_register: [river_guardian, silent_omen, drowned_ancestor]
+
 tags:
   - crocodilian
   - ambush_predator
@@ -10,6 +19,11 @@ tags:
   - shy
   - mound_nester
   - sacred_candidate
+
+biogeography:
+  origin_scope: single_continent_basin
+  endemism: strict
+  basin_bound: true
 
 ecology:
   biomes: [peat_swamp, blackwater_river, freshwater_marsh]
@@ -27,9 +41,36 @@ ecology:
       mortality_mult: 0.55
     - trigger_tag: river_damming
       mortality_mult: 0.70
+
+evolution:
+  clade: gavialoidea
+  plasticity: 0.25
+  min_isolation_ticks: 110
+  divergence_paths:
+    - id: silt_prober
+      requires_any_tag: [river_damming, heavy_siltation]
+      min_ticks: 90
+      morph_traits: [hyper_elongated_rostrum, pressure_sensitive_jaw_pits, reduced_dorsal_scutes]
+      add_tags: [benthic_forager, nocturnal]
+      naming_cues_patch:
+        add_modifiers: [mud, blind_snout, deep]
+        add_noun_concepts: [needle, diver]
+      ecology_patch:
+        diet_tags: [catfish, river_eel, crustacean]
+
+    - id: peat_stalker
+      requires_any_tag: [peat_swamp, flooded_forest]
+      min_ticks: 130
+      morph_traits: [dwarf_frame, melanistic_scales, elongated_hind_limbs]
+      add_tags: [terrestrial_ambusher, cryptic_camouflage]
+      naming_cues_patch:
+        add_modifiers: [black, root, moss]
+        add_noun_concepts: [stalker, ghost]
+      ecology_patch:
+        diet_tags: [small_mammal, waterbird, amphibian]
+
 components:
   civilization_interaction:
-    domesticable: false
     danger_level: moderate
     resources:
       - item: river_hide
@@ -46,14 +87,9 @@ components:
       stealth: +5
 
 narrative:
-  epithets:
-    - "the Needle-Jawed"
-    - "Keeper of the Blackwater"
-    - "the Reed-Shadow"
-    - "Silent Spear of the Peat"
   sightings:
-    - "A {name} surfaced between the sunken roots, watching the {faction.name} rafts pass without a ripple."
-    - "Hunters found a leaf-mound nest along the dark bend—an omen that the {region.name} floods will hold."
+    - "A {local_name} surfaced between sunken roots in {continent.name}, watching {faction.name} rafts pass without a ripple."
+    - "Hunters found a leaf-mound nest of {local_name} along the dark bend—an omen that the {region.name} floods will hold."
   extinction_epitaph: >
-    The last {name} vanished from {region.name} after the peatlands dried,
+    The last {local_name} vanished from {region.name} after the peatlands of {continent.name} dried,
     remembered only in the narrow-snouted masks of {faction.name}.
