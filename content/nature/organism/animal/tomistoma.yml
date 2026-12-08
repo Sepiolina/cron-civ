@@ -1,0 +1,59 @@
+# organisms/animals/tomistoma.yml
+id: tomistoma
+name: Tomistoma
+aliases: ["False Gharial", "Sunda Gharial"]
+scientific_name: Tomistoma schlegelii
+tags:
+  - crocodilian
+  - ambush_predator
+  - wetland_specialist
+  - shy
+  - mound_nester
+  - sacred_candidate
+
+ecology:
+  biomes: [peat_swamp, blackwater_river, freshwater_marsh]
+  climate:
+    temp_min_c: 22
+    rainfall_min: high
+  trophic_level: apex_predator
+  diet_tags: [freshwater_fish, waterbird, small_mammal]
+  population:
+    base_density: low
+    reproduction_rate: 0.08
+    lifespan_ticks: 60
+  vulnerabilities:
+    - trigger_tag: swamp_drainage
+      mortality_mult: 0.55
+    - trigger_tag: river_damming
+      mortality_mult: 0.70
+components:
+  civilization_interaction:
+    domesticable: false
+    danger_level: moderate
+    resources:
+      - item: river_hide
+        yield: low
+      - item: ceremonial_teeth
+        yield: rare
+    encounter_weight: 0.15
+
+  mythology:
+    archetypes: [river_guardian, silent_omen, drowned_ancestor]
+    taboo_chance: 0.35
+    totem_bonuses:
+      river_navigation: +10
+      stealth: +5
+
+narrative:
+  epithets:
+    - "the Needle-Jawed"
+    - "Keeper of the Blackwater"
+    - "the Reed-Shadow"
+    - "Silent Spear of the Peat"
+  sightings:
+    - "A {name} surfaced between the sunken roots, watching the {faction.name} rafts pass without a ripple."
+    - "Hunters found a leaf-mound nest along the dark bend—an omen that the {region.name} floods will hold."
+  extinction_epitaph: >
+    The last {name} vanished from {region.name} after the peatlands dried,
+    remembered only in the narrow-snouted masks of {faction.name}.
