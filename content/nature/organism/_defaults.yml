@@ -1,0 +1,30 @@
+# organisms/_defaults.yml
+kind: organism
+aliases: []
+scientific_name: null
+
+tags: []
+
+ecology:
+  biomes: []
+  climate:
+    temp_min_c: -10
+    temp_max_c: 45
+    rainfall_min: low
+  trophic_level: primary_producer
+  diet_tags: []
+  population:
+    base_density: moderate      # sparse | low | moderate | high | abundant
+    reproduction_rate: 0.15     # Fractional growth per tick under ideal conditions
+    lifespan_ticks: 20
+    carrying_capacity_mult: 1.0
+  vulnerabilities: []
+
+components: {}
+
+narrative:
+  epithets: []
+  sightings:
+    - "Scouts from {faction.name} noted traces of {name} across {region.name}."
+  extinction_epitaph: >
+    The last {name} vanished from {region.name}, leaving an empty niche behind.
