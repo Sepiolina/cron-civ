@@ -1,0 +1,48 @@
+# content/nature/organism/plant/_defaults.yml
+taxon: plant
+
+naming_cues:
+  noun_concepts: [plant, leaf, root, weed]
+
+tags:
+  - flora
+  - sessile
+  - primary_producer
+
+ecology:
+  trophic_level: primary_producer
+  dispersal_rate: 0.04          # Wind, water, or animal-borne spread per tick
+  population:
+    base_density: high
+    reproduction_rate: 0.14
+    lifespan_ticks: 40
+  vulnerabilities:
+    - trigger_tag: habitat_loss
+      mortality_mult: 0.70
+
+evolution:
+  clade: embryophyta
+  plasticity: 0.25
+
+components:
+  ecosystem_engineering:
+    provides_tags: []           # Biome/microclimate tags sustained while density >= low
+    supports_fauna_tags: []     # Boosts carrying capacity of matching animals
+
+  civilization_interaction:
+    cultivatable: false         # false | semi | true
+    resources:
+      - item: wild_forage
+        yield: low
+    encounter_weight: 0.50
+
+  mythology:
+    archetypes: []
+    taboo_chance: 0.05
+    totem_bonuses: {}
+
+narrative:
+  sightings:
+    - "Foragers of {faction.name} gathered {local_name} along the damp margins of {region.name}."
+  extinction_epitaph: >
+    The last stands of {local_name} withered across {region.name}, leaving bare ground in {continent.name}.
