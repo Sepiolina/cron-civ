@@ -1,9 +1,23 @@
-# organisms/_defaults.yml
+# content/nature/organism/_defaults.yml
 kind: organism
-aliases: []
-scientific_name: null
+
+taxonomy:
+  scientific_name: null         # Immutable real-world search anchor
+  basal_anchor: null            # Defaults to scientific_name; inherited verbatim by spec-bio children
+  reference_name: null          # Dev/bestiary fallback only; never shown in-world
+
+naming_cues:
+  noun_concepts: [thing, life]
+  modifiers: []
+  onomatopoeia: []
+  sacred_register: []
 
 tags: []
+
+biogeography:
+  origin_scope: continental     # global | continental | single_continent_basin | coastal_arc | island_endemic
+  endemism: regional            # cosmopolitan | regional | strict
+  basin_bound: false            # If true, drainage splits isolate sub-populations
 
 ecology:
   biomes: []
@@ -15,16 +29,24 @@ ecology:
   diet_tags: []
   population:
     base_density: moderate      # sparse | low | moderate | high | abundant
-    reproduction_rate: 0.15     # Fractional growth per tick under ideal conditions
+    reproduction_rate: 0.15
     lifespan_ticks: 20
     carrying_capacity_mult: 1.0
   vulnerabilities: []
 
+evolution:
+  clade: basal_life
+  plasticity: 0.15              # Morphological drift rate under sustained pressure
+  min_isolation_ticks: 100
+  divergence_paths: []
+
 components: {}
 
 narrative:
-  epithets: []
   sightings:
-    - "Scouts from {faction.name} noted traces of {name} across {region.name}."
+    - "Scouts of {faction.name} noted traces of {local_name} across {region.name} in {continent.name}."
+  speciation_chronicle: >
+    Isolated across generations in {continent.name}, a lineage of {parent.local_name}
+    diverged into what {faction.name} now call {child.local_name}, marked by {child.morph_traits}.
   extinction_epitaph: >
-    The last {name} vanished from {region.name}, leaving an empty niche behind.
+    The last {local_name} vanished from {region.name}, leaving an empty niche in {continent.name}.
